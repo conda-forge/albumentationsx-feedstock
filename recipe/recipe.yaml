@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: albumentationsx
-  version: "2.3.8"
+  version: "2.4.1"
   build_number: 0
   # Upstream supports Python >=3.10, but the required scipy >=1.15.3 is only
   # available on conda-forge starting from 1.16.0, which needs Python >=3.11.
@@ -14,7 +14,7 @@ recipe:
 
 source:
   url: https://github.com/albumentations-team/AlbumentationsX/releases/download/${{ version }}/albumentationsx-${{ version }}.tar.gz
-  sha256: 8fdae28d822ae53ce9314985845cecbac27ce781649e451cad364196026d6d03
+  sha256: 7191d4c88afbda70d07230bc2cb13ab2a369a060af94e8402a0baa59f47d2e3e
   patches:
     # Upstream enables Mixpanel telemetry by default on `A.Compose` construction.
     # Opt out by default; it can still be re-enabled with `settings.update(telemetry=True)`.
@@ -60,8 +60,8 @@ outputs:
         - pip
       run:
         - python >=${{ python_min }}
-        - albucore ==0.2.9
-        - numkong !=7.7.1
+        - albucore ==0.2.13
+        - numkong >=7.8.0
         - numpy >=2.2.6
         - pydantic >=2.12.4
         - pyyaml
